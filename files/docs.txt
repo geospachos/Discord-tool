@@ -1,0 +1,28 @@
+  Discord Tool: Command Reference
+
+  print
+
+  Reads a specific variable from a file and prints its value to the terminal.
+
+
+  For this command to succeed, the variable must be explicitly made available for DCTool within the target file.
+
+  Syntax
+
+
+   1 print '<variableName>' from '<filePath>'
+
+
+  Arguments
+
+   * `<variableName>` (string): The name of the variable you want to read.
+   * `<filePath>` (string): The path to the source file.
+
+
+  Example
+
+  To get the value of a variable named version from the file ~/myproject/main.js, you would run the following command in your terminal:
+
+
+
+   1 print 'version' from '~/myproject/main.js'
