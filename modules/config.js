@@ -1,10 +1,18 @@
-export let serverName = '';
-export let webhookUrl = '';
+const config = {
+    serverName: '',
+    webhookUrl: ''
+};
 
-export function setServerName(name) {
-	serverName = name;
+function setServerName(name) {
+	config.serverName = name;
 }
 
-export function setWebhookUrl(url) {
-	webhookUrl = url;
+function setWebhookUrl(url) {
+	config.webhookUrl = url;
 }
+
+module.exports = {
+    config,
+    setServerName,
+    setWebhookUrl
+};

@@ -1,14 +1,14 @@
-import mainMenu from '../main.js';
-import readline from 'node:readline';
-import rl from '../modules/readline.js';
-import readDocs from '../modules/readfiles.js';
-import { webhookUrl, serverName } from '../modules/config.js'
+const mainMenu = require('../main.js');
+const readline = require('node:readline');
+const rl = require('../modules/readline.js');
+const readDocs = require('../modules/readfiles.js');
+const { config } = require('../modules/config.js')
 
-export function bnr() {
+function bnr() {
 	console.log('Developer Mode Enabled');
 }
 
-export default function devMode(input) {
+function devMode(input) {
 	rl.question('> ', (input) => {
 		switch (input.toLowerCase()) {
 			case 'help':
@@ -41,12 +41,12 @@ export default function devMode(input) {
 			break;
 
 			case 'print url from main.js':
-				console.log(webhookUrl);
+				console.log(config.webhookUrl);
 				devMode();
 			break;
 
 			case 'print name from main.js':
-				console.log(serverName);
+				console.log(config.serverName);
 				devMode();
 			break;
 
@@ -58,3 +58,6 @@ export default function devMode(input) {
 		}
 	});
 }
+
+module.exports = devMode;
+module.exports.bnr = bnr;

@@ -1,22 +1,22 @@
-import devmode, { bnr } from "./subfuncs/devmode.js";
-import {
-  webhookUrl,
-  serverName,
+const devmode = require("./subfuncs/devmode.js");
+const bnr = devmode.bnr;
+const {
+  config,
   setServerName,
   setWebhookUrl,
-} from "./modules/config.js";
-import rl from "./modules/readline.js";
+} = require("./modules/config.js");
+const rl = require("./modules/readline.js");
 
 function configdc() {
-  if (!webhookUrl) {
+  if (!config.webhookUrl) {
     console.log("Enter Discord Server name: ");
     rl.question("> ", (name) => {
       setServerName(name);
       console.log("Enter your Discord Webhook URL: ");
       rl.question("> ", (url) => {
         setWebhookUrl(url);
-        console.log(`Configuration saved for server: ${serverName}`);
-        console.log(`Webhook URL: ${webhookUrl}`);
+        console.log(`Configuration saved for server: ${config.serverName}`);
+        console.log(`Webhook URL: ${config.webhookUrl}`);
         mainMenu();
       });
     });
@@ -31,8 +31,8 @@ function configdc() {
             console.log("Enter your Discord Webhook URL: ");
             rl.question("> ", (url) => {
               setWebhookUrl(url);
-              console.log(`Configuration saved for server: ${serverName}`);
-              console.log(`Webhook URL: ${webhookUrl}`);
+              console.log(`Configuration saved for server: ${config.serverName}`);
+              console.log(`Webhook URL: ${config.webhookUrl}`);
               mainMenu();
             });
           });
@@ -47,7 +47,7 @@ function configdc() {
 function msg() {
   console.log("Enter message: ");
   rl.question("> ", (msg) => {
-    sendMsg(msg, webhookUrl);
+    sendMsg(msg, config.webhookUrl);
   });
 }
 
@@ -72,7 +72,7 @@ function msg() {
     @todo: Make the tool able to sent msgs
 */
 
-export default function mainMenu(option) {
+function mainMenu(option) {
   rl.question("> ", (option) => {
     switch (option.toLowerCase()) {
       case "help":
@@ -119,6 +119,8 @@ export default function mainMenu(option) {
     }
   });
 }
+
+module.exports = mainMenu;
 
 console.log(" __     __   __   __   __   __     ___  __   __ ");
 console.log("|   | /__` /  ` /   |__) |       |  /   /   | ");
