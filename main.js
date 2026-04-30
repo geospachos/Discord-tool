@@ -68,10 +68,6 @@ function msg() {
       }
     };
 
-/* 
-    @todo: Make the tool able to sent msgs
-*/
-
 function mainMenu(option) {
   rl.question("> ", (option) => {
     switch (option.toLowerCase()) {
