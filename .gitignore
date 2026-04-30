@@ -140,3 +140,4 @@ vite.config.ts.timestamp-*
 
 # Extras
 .DS_Store
+files/config.json
