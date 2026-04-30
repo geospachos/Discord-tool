@@ -22,7 +22,7 @@ function devMode(input) {
 				break;
 
 			case 'docs':
-				readDocs();
+				readDocs(devMode);
 				break;
 
 			case 'clear':
